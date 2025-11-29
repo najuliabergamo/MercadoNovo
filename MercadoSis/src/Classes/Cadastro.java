@@ -1,23 +1,14 @@
 package Classes;
 
 import java.awt.EventQueue;
-
-import javax.swing.JFrame;
-import javax.swing.JPanel;
+import javax.swing.*;
 import javax.swing.border.EmptyBorder;
+import net.miginfocom.swing.MigLayout;
 import java.awt.Color;
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-
+import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
-
-import javax.swing.JTextField;
-import javax.swing.JPasswordField;
-import javax.swing.JRadioButton;
-import javax.swing.JButton;
-import javax.swing.ButtonGroup;
 
 public class Cadastro extends JFrame {
 
@@ -31,171 +22,162 @@ public class Cadastro extends JFrame {
     public Cadastro() {
         setTitle("CADASTRO");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setBounds(100, 100, 450, 300);
+        setMinimumSize(new Dimension(450, 400));
+        
         contentPane = new JPanel();
         contentPane.setBackground(new Color(191, 255, 255));
-        contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
-
+        contentPane.setBorder(new EmptyBorder(20, 20, 20, 20));
         setContentPane(contentPane);
-        contentPane.setLayout(null);
+        
+        contentPane.setLayout(new MigLayout(
+            "wrap 2, fill, insets 20",
+            "[120px][grow]",  
+            "[]15[]5[]15[]15[]15[]15[]20[]15[]15[]"  
+        ));
 
-        JLabel lblNewLabel = new JLabel("Faça seu cadastro!");
-        lblNewLabel.setFont(new Font("Tahoma", Font.BOLD, 18));
-        lblNewLabel.setBounds(128, 24, 193, 19);
-        contentPane.add(lblNewLabel);
+        JLabel lblTitulo = new JLabel("Faça seu cadastro!");
+        lblTitulo.setFont(new Font("Tahoma", Font.BOLD, 20));
+        contentPane.add(lblTitulo, "span 2, align center");
 
-        JLabel lblNewLabel_1 = new JLabel("Preencha todos os campos");
-        lblNewLabel_1.setBounds(149, 41, 158, 14);
-        contentPane.add(lblNewLabel_1);
+        JLabel lblSubtitulo = new JLabel("Preencha todos os campos");
+        lblSubtitulo.setFont(new Font("Tahoma", Font.PLAIN, 12));
+        contentPane.add(lblSubtitulo, "span 2, align center");
+
+        JLabel lblNome = new JLabel("Nome:");
+        lblNome.setFont(new Font("Tahoma", Font.PLAIN, 14));
+        contentPane.add(lblNome, "align right");
 
         CdNome = new JTextField();
-        CdNome.setBounds(30, 76, 158, 20);
-        contentPane.add(CdNome);
-        CdNome.setColumns(10);
+        contentPane.add(CdNome, "growx");
+
+        JLabel lblCpf = new JLabel("CPF:");
+        lblCpf.setFont(new Font("Tahoma", Font.PLAIN, 14));
+        contentPane.add(lblCpf, "align right");
 
         CdCpf = new JTextField();
-        CdCpf.setBounds(30, 119, 158, 20);
-        contentPane.add(CdCpf);
-        CdCpf.setColumns(10);
-
         CdCpf.addKeyListener(new KeyAdapter() {
             @Override
             public void keyTyped(KeyEvent e) {
-                char c = e.getKeyChar();
-                if (!Character.isDigit(c) && c != '\b') {
-                    e.consume();
-                }
+                if (!Character.isDigit(e.getKeyChar())) e.consume();
             }
         });
+        contentPane.add(CdCpf, "growx");
+
+        JLabel lblSenha = new JLabel("Crie sua senha:");
+        lblSenha.setFont(new Font("Tahoma", Font.PLAIN, 14));
+        contentPane.add(lblSenha, "align right");
 
         CdCrie = new JPasswordField();
-        CdCrie.setBounds(231, 76, 158, 20);
-        contentPane.add(CdCrie);
+        contentPane.add(CdCrie, "growx");
+
+        JLabel lblConfirme = new JLabel("Confirme a senha:");
+        lblConfirme.setFont(new Font("Tahoma", Font.PLAIN, 14));
+        contentPane.add(lblConfirme, "align right");
 
         CdConfirme = new JPasswordField();
-        CdConfirme.setBounds(231, 119, 158, 20);
-        contentPane.add(CdConfirme);
+        contentPane.add(CdConfirme, "growx");
+
+        JLabel lblTipo = new JLabel("Sou:");
+        lblTipo.setFont(new Font("Tahoma", Font.BOLD, 14));
+        contentPane.add(lblTipo, "align right");
+
+        JPanel panelRadio = new JPanel(new MigLayout("insets 0", "[]20[]", ""));
+        panelRadio.setBackground(new Color(191, 255, 255));
+        
+        JRadioButton RadioCliente = new JRadioButton("Cliente");
+        RadioCliente.setBackground(new Color(191, 255, 255));
+        RadioCliente.setFont(new Font("Tahoma", Font.PLAIN, 13));
+        panelRadio.add(RadioCliente);
 
         JRadioButton RadioAdm = new JRadioButton("Administrador");
-        RadioAdm.setFont(new Font("Tahoma", Font.PLAIN, 14));
         RadioAdm.setBackground(new Color(191, 255, 255));
-        RadioAdm.setBounds(212, 162, 120, 23);
-        contentPane.add(RadioAdm);
-
-        JRadioButton RadioCliente = new JRadioButton("Cliente");
-        RadioCliente.setFont(new Font("Tahoma", Font.PLAIN, 14));
-        RadioCliente.setBackground(new Color(191, 255, 255));
-        RadioCliente.setBounds(128, 162, 80, 23);
-        contentPane.add(RadioCliente);
+        RadioAdm.setFont(new Font("Tahoma", Font.PLAIN, 13));
+        panelRadio.add(RadioAdm);
 
         ButtonGroup grupoRadio = new ButtonGroup();
         grupoRadio.add(RadioAdm);
         grupoRadio.add(RadioCliente);
 
-        JLabel lblNewLabel_2 = new JLabel("Sou");
-        lblNewLabel_2.setFont(new Font("Tahoma", Font.BOLD, 15));
-        lblNewLabel_2.setBounds(50, 164, 46, 19);
-        contentPane.add(lblNewLabel_2);
+        contentPane.add(panelRadio, "growx");
 
         JButton ButtonCadastrar = new JButton("CADASTRAR");
         ButtonCadastrar.setBackground(new Color(187, 255, 119));
-        ButtonCadastrar.setBounds(128, 192, 183, 23);
-        contentPane.add(ButtonCadastrar);
+        ButtonCadastrar.setFont(new Font("Tahoma", Font.BOLD, 13));
+        contentPane.add(ButtonCadastrar, "span 2, growx, height 35px");
 
-        
         ButtonCadastrar.addActionListener(e -> {
-            String nome = CdNome.getText().trim();
-            String cpf = CdCpf.getText().trim();
-            String senha = new String(CdCrie.getPassword());
-            String confirmaSenha = new String(CdConfirme.getPassword());
-            String tipo = RadioAdm.isSelected() ? "Administrador" : "Cliente";
-
-            if (nome.isEmpty() || !nome.matches("[\\p{L} ]+")) {
-                JOptionPane.showMessageDialog(this, "Nome inválido! Não pode conter números ou símbolos.");
-                CdNome.requestFocus();
-                return;
-            }
-
-            if (!cpf.matches("\\d{11}")) {
-                JOptionPane.showMessageDialog(this, "CPF inválido! Deve conter exatamente 11 números.");
-                CdCpf.requestFocus();
-                return;
-            }
-
-            if (senha.length() < 6) {
-                JOptionPane.showMessageDialog(this, "A senha deve ter pelo menos 6 caracteres!");
-                CdCrie.requestFocus();
-                return;
-            }
-            if (!senha.equals(confirmaSenha)) {
-                JOptionPane.showMessageDialog(this, "As senhas não coincidem!");
-                CdConfirme.requestFocus();
-                return;
-            }
-
-            
-            if (!RadioAdm.isSelected() && !RadioCliente.isSelected()) {
-                JOptionPane.showMessageDialog(this, "Selecione se é Administrador ou Cliente!");
-                return;
-            }
-
             try {
-                java.sql.Connection conn = Conexao.conectar();
-                if (conn == null) {
-                    JOptionPane.showMessageDialog(this, "Erro ao conectar ao banco!");
-                    return;
-                }
+                String nome = validarNome(CdNome.getText().trim());
+                String cpf = validarCpf(CdCpf.getText().trim());
+                String senha = validarSenha(new String(CdCrie.getPassword()));
+                String confirma = new String(CdConfirme.getPassword());
 
-                String sql = "INSERT INTO usuarios (nome, cpf, senha, tipo) VALUES (?, ?, ?, ?)";
-                java.sql.PreparedStatement ps = conn.prepareStatement(sql);
-                ps.setString(1, nome);
-                ps.setString(2, cpf);
-                ps.setString(3, senha);
-                ps.setString(4, tipo);
+                if (!senha.equals(confirma))
+                    throw new Exception("As senhas não coincidem!");
 
-                int linhas = ps.executeUpdate();
-                conn.close();
+                String tipo;
+                if (RadioCliente.isSelected()) tipo = "Cliente";
+                else if (RadioAdm.isSelected()) tipo = "Administrador";
+                else throw new Exception("Selecione se é Administrador ou Cliente.");
 
-                if (linhas > 0) {
+                try {
+                    java.sql.Connection conn = Conexao.conectar();
+                    if (conn == null) throw new Exception("Falha ao conectar ao banco!");
+
+                    String sql = "INSERT INTO usuarios (nome, cpf, senha, tipo) VALUES (?, ?, ?, ?)";
+                    java.sql.PreparedStatement ps = conn.prepareStatement(sql);
+                    ps.setString(1, nome);
+                    ps.setString(2, cpf);
+                    ps.setString(3, senha);
+                    ps.setString(4, tipo);
+
+                    ps.executeUpdate();
+                    conn.close();
+
                     JOptionPane.showMessageDialog(this, "Cadastro realizado com sucesso!");
-                    this.dispose();          
+                    this.dispose();
                     new Login().setVisible(true);
-                } else {
-                    JOptionPane.showMessageDialog(this, "Erro: cadastro não realizado!");
+
+                } catch (Exception ex) {
+                    JOptionPane.showMessageDialog(this, "Erro ao salvar no banco: " + ex.getMessage());
                 }
 
             } catch (Exception ex) {
-                ex.printStackTrace();
-                JOptionPane.showMessageDialog(this, "Erro ao cadastrar: " + ex.getMessage());
+                JOptionPane.showMessageDialog(this, ex.getMessage());
             }
         });
 
         JButton ButtonJaTenho = new JButton("JÁ TENHO CONTA");
-        ButtonJaTenho.setBackground(new Color(187, 255, 119));
-        ButtonJaTenho.setBounds(128, 227, 180, 23);
-        contentPane.add(ButtonJaTenho);
-        
+        ButtonJaTenho.setBackground(new Color(255, 200, 150));
+        ButtonJaTenho.setFont(new Font("Tahoma", Font.PLAIN, 12));
+        contentPane.add(ButtonJaTenho, "span 2, growx, height 30px");
+
         ButtonJaTenho.addActionListener(e -> {
-            Login telaLogin = new Login();
-            telaLogin.setVisible(true);
+            new Login().setVisible(true);
             this.dispose();
         });
 
-        JLabel lblNewLabel_3 = new JLabel("Nome:");
-        lblNewLabel_3.setBounds(30, 57, 46, 14);
-        contentPane.add(lblNewLabel_3);
+        pack();
+        setLocationRelativeTo(null);
+    }
 
-        JLabel lblNewLabel_4 = new JLabel("CPF:");
-        lblNewLabel_4.setBounds(30, 106, 46, 14);
-        contentPane.add(lblNewLabel_4);
+    private String validarNome(String nome) throws Exception {
+        if (nome.isEmpty()) throw new Exception("O nome não pode estar vazio.");
+        if (!nome.matches("[\\p{L} ]+"))
+            throw new Exception("Nome inválido. Apenas letras são permitidas.");
+        return nome;
+    }
 
-        JLabel lblNewLabel_5 = new JLabel("Crie sua senha:");
-        lblNewLabel_5.setBounds(231, 57, 90, 14);
-        contentPane.add(lblNewLabel_5);
+    private String validarCpf(String cpf) throws Exception {
+        if (!cpf.matches("\\d{11}"))
+            throw new Exception("CPF deve ter exatamente 11 números.");
+        return cpf;
+    }
 
-        JLabel lblNewLabel_6 = new JLabel("Confirme sua senha:");
-        lblNewLabel_6.setBounds(231, 107, 120, 14);
-        contentPane.add(lblNewLabel_6);
+    private String validarSenha(String senha) throws Exception {
+        if (senha.length() < 6)
+            throw new Exception("A senha deve ter pelo menos 6 caracteres.");
+        return senha;
     }
 
     public static void main(String[] args) {
